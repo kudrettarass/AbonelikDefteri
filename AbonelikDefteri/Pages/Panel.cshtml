@@ -4,12 +4,15 @@
     ViewData["Title"] = "Panel";
 }
 
-<div class="mb-4">
-    <h1 class="fw-bold mb-1">Panel</h1>
-    <p class="text-muted mb-0">@Model.Eposta</p>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">Panel</h1>
+        <p class="text-muted mb-0">Aktif aboneliklerinin özeti</p>
+    </div>
+    <a class="btn btn-ana" asp-page="/Abonelikler/Ekle">Abonelik ekle</a>
 </div>
 
-@if (Model.Liste.Count == 0)
+@if (!Model.KayitVar)
 {
     <div class="kart bos-durum">
         <div class="bos-ikon">
@@ -19,10 +22,126 @@
             </svg>
         </div>
         <h2 class="h5 fw-bold">Henüz abonelik eklemedin</h2>
-        <p class="text-muted mb-0">Abonelik ekleme sonraki aşamada geliyor.</p>
+        <p class="text-muted">İlk aboneliğini ekleyerek başla.</p>
+        <a class="btn btn-ana" asp-page="/Abonelikler/Ekle">Abonelik ekle</a>
     </div>
+}
+else if (Model.Toplamlar.Count == 0)
+{
+    <div class="alert alert-info">Aktif abonelik yok. Duraklatılan ve iptal edilen abonelikler toplama girmez.</div>
+    <a class="btn btn-hayalet" asp-page="/Abonelikler/Liste">Aboneliklerimi gör</a>
 }
 else
 {
-    <p>@Model.Liste.Count abonelik kayıtlı.</p>
+    @if (Model.DenemeUyarilari.Count > 0)
+    {
+        <div class="alert alert-warning">
+            <div class="fw-semibold mb-1">Deneme süresi bitmek üzere</div>
+            @foreach (var d in Model.DenemeUyarilari)
+            {
+                var kalan = d.DenemeBitisi!.Value.DayNumber - Model.Bugun.DayNumber;
+                <div>@d.Ad: @d.DenemeBitisi.Value.ToString("dd.MM.yyyy") (@Etiketler.KalanGun(kalan))</div>
+            }
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+        @foreach (var t in Model.Toplamlar)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="kart ozet-kutu">
+                    <div class="ozet-baslik">@t.ParaBirimi</div>
+                    <div class="d-flex justify-content-between gap-3">
+                        <div>
+                            <div class="ozet-etiket">Aylık</div>
+                            <div class="ozet-sayi">@ParaYardimcisi.Metin(t.AylikKurus, t.ParaBirimi)</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="ozet-etiket">Yıllık</div>
+                            <div class="ozet-sayi">@ParaYardimcisi.Metin(t.YillikKurus, t.ParaBirimi)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="kart p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">Önümüzdeki 30 gün</h2>
+
+                @if (Model.Yaklasanlar.Count == 0)
+                {
+                    <p class="text-muted mb-0">Önümüzdeki 30 günde yenilenen abonelik yok.</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-3">
+                        @foreach (var y in Model.Yaklasanlar)
+                        {
+                            <li class="yenileme-satir">
+                                <div>
+                                    <div class="fw-semibold">@y.Abonelik.Ad</div>
+                                    <div class="small @(y.KalanGun <= 3 ? "text-danger fw-semibold" : "text-muted")">@y.Tarih.ToString("dd.MM.yyyy"), @Etiketler.KalanGun(y.KalanGun)</div>
+                                </div>
+                                <div class="fiyat">@ParaYardimcisi.Metin(y.Abonelik.FiyatKurus, y.Abonelik.ParaBirimi)</div>
+                            </li>
+                        }
+                    </ul>
+                    <div class="toplam-satir">
+                        <span>Toplam</span>
+                        <span class="fiyat">@Model.YaklasanToplamMetni</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="kart p-4 h-100">
+                <h2 class="h5 fw-bold mb-1">Kategoriye göre dağılım</h2>
+                <p class="text-muted small">Aylık karşılık üzerinden, @Model.SecilenPara</p>
+
+                @if (Model.Toplamlar.Count > 1)
+                {
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        @foreach (var t in Model.Toplamlar)
+                        {
+                            <a class="@(t.ParaBirimi == Model.SecilenPara ? "btn btn-ana btn-sm" : "btn btn-hayalet btn-sm")" asp-page="Panel" asp-route-para="@t.ParaBirimi">@t.ParaBirimi</a>
+                        }
+                    </div>
+                }
+
+                @if (Model.Dilimler.Count == 0)
+                {
+                    <p class="text-muted mb-0">Bu para biriminde gösterilecek tutar yok.</p>
+                }
+                else
+                {
+                    <div class="halka-kutu">
+                        <svg viewBox="0 0 42 42" class="halka-svg" role="img" aria-label="Kategoriye göre aylık dağılım">
+                            <circle class="halka-zemin" cx="21" cy="21" r="15.91549431" fill="transparent" stroke-width="5"></circle>
+                            @foreach (var d in Model.Dilimler)
+                            {
+                                <circle class="halka renk-@d.Renk" cx="21" cy="21" r="15.91549431" fill="transparent" stroke-width="5" stroke-dasharray="@d.Dizi" stroke-dashoffset="@d.Kayma"></circle>
+                            }
+                            <text x="21" y="21" class="halka-sayi" text-anchor="middle" dominant-baseline="central">@Model.HalkaMerkezi</text>
+                        </svg>
+                    </div>
+
+                    <ul class="list-unstyled mt-3 mb-0">
+                        @foreach (var d in Model.Dilimler)
+                        {
+                            <li class="gosterge-satir">
+                                <span class="nokta renk-@d.Renk"></span>
+                                <span class="flex-grow-1">@d.Ad</span>
+                                <span class="text-muted small">%@d.Yuzde</span>
+                                <span class="fiyat">@d.Tutar</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
 }

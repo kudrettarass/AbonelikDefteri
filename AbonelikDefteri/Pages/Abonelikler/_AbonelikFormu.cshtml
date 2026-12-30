@@ -1,0 +1,52 @@
+﻿@model AbonelikGirdisi
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Ad" class="form-label">Ad</label>
+        <input asp-for="Ad" class="form-control" placeholder="Örn. Netflix" />
+        <span asp-validation-for="Ad" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Kategori" class="form-label">Kategori</label>
+        <select asp-for="Kategori" class="form-select" asp-items="Etiketler.Kategoriler()"></select>
+        <span asp-validation-for="Kategori" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Fiyat" class="form-label">Fiyat</label>
+        <input asp-for="Fiyat" class="form-control" inputmode="decimal" placeholder="229,99" autocomplete="off" />
+        <span asp-validation-for="Fiyat" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ParaBirimi" class="form-label">Para birimi</label>
+        <select asp-for="ParaBirimi" class="form-select" asp-items="Etiketler.ParaBirimleri()"></select>
+        <span asp-validation-for="ParaBirimi" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Donem" class="form-label">Yenileme dönemi</label>
+        <select asp-for="Donem" class="form-select" asp-items="Etiketler.Donemler()"></select>
+        <span asp-validation-for="Donem" class="text-danger small"></span>
+    </div>
+
+    <label asp-for="BaslangicTarihi" class="form-label">Bir ödeme tarihi</label>
+    <input asp-for="BaslangicTarihi" class="form-control" />
+    <div class="form-text">Bu abonelik için bildiğin bir ödeme tarihi. Geçmişte olabilir. Sonraki yenilemeyi bu günden ileri sayarak hesaplıyoruz, o yüzden listede gelecekteki bir tarih görürsün.</div>
+        <span asp-validation-for="BaslangicTarihi" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DenemeBitisi" class="form-label">Deneme bitişi (isteğe bağlı)</label>
+        <input asp-for="DenemeBitisi" class="form-control" />
+        <span asp-validation-for="DenemeBitisi" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Durum" class="form-label">Durum</label>
+        <select asp-for="Durum" class="form-select" asp-items="Etiketler.Durumlar()"></select>
+        <span asp-validation-for="Durum" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Not" class="form-label">Not (isteğe bağlı)</label>
+        <textarea asp-for="Not" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Not" class="text-danger small"></span>
+    </div>
+</div>

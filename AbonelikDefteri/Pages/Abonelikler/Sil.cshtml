@@ -1,0 +1,15 @@
+﻿@page "{id:int}"
+@model SilModel
+@{
+    ViewData["Title"] = "Aboneliği sil";
+}
+
+<div class="kart kimlik-karti">
+    <h1 class="h3 fw-bold mb-3">Aboneliği sil</h1>
+    <p><strong>@Model.Kayit.Ad</strong> aboneliğini silmek istiyor musun? Bu işlem geri alınamaz.</p>
+
+    <form method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Evet, sil</button>
+        <a class="btn btn-hayalet" asp-page="Liste">Vazgeç</a>
+    </form>
+</div>

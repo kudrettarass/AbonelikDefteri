@@ -20,9 +20,10 @@ public class Abonelik
 
     [StringLength(3, MinimumLength = 3)]
     public string ParaBirimi { get; set; } = "TRY";
-
+   
     public YenilemeDonemi Donem { get; set; } = YenilemeDonemi.Aylik;
 
+    public DateOnly BaslangicTarihi { get; set; }
     public DateOnly SonrakiYenileme { get; set; }
 
     public DateOnly? DenemeBitisi { get; set; }

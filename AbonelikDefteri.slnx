@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="AbonelikDefteri.Tests/AbonelikDefteri.Tests.csproj" Id="27dbf0b2-2d36-47e1-8989-572b3289343f" />
   <Project Path="AbonelikDefteri/AbonelikDefteri.csproj" />
 </Solution>

@@ -1,0 +1,93 @@
+﻿@page
+@model ListeModel
+@{
+    ViewData["Title"] = "Aboneliklerim";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">Aboneliklerim</h1>
+        <p class="text-muted mb-0">@Model.Kayitlar.Count kayıt</p>
+    </div>
+    <a class="btn btn-ana" asp-page="Ekle">Abonelik ekle</a>
+</div>
+
+@if (TempData["Mesaj"] is string mesaj)
+{
+    <div class="alert alert-success">@mesaj</div>
+}
+
+@if (Model.Kayitlar.Count == 0)
+{
+    <div class="kart bos-durum">
+        <div class="bos-ikon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="3" />
+                <path d="M8 2v4M16 2v4M3 10h18" />
+            </svg>
+        </div>
+        <h2 class="h5 fw-bold">Henüz abonelik eklemedin</h2>
+        <p class="text-muted">İlk aboneliğini ekleyerek başla.</p>
+        <a class="btn btn-ana" asp-page="Ekle">Abonelik ekle</a>
+    </div>
+}
+else
+{
+    <div class="kart tablo-kart">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Abonelik</th>
+                        <th>Fiyat</th>
+                        <th>Aylık karşılığı</th>
+                        <th>Sonraki yenileme</th>
+                        <th>Durum</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Kayitlar)
+                    {
+                        var aktif = a.Durum == AbonelikDurumu.Aktif;
+                        var kalan = a.SonrakiYenileme.DayNumber - Model.Bugun.DayNumber;
+
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@a.Ad</div>
+                                <div class="small text-muted">@a.Kategori.Metin()</div>
+                            </td>
+                            <td class="fiyat">
+                                @ParaYardimcisi.Metin(a.FiyatKurus, a.ParaBirimi)
+                                <div class="small text-muted fw-normal">@a.Donem.Metin()</div>
+                            </td>
+                            <td class="fiyat">@ParaYardimcisi.Metin(YenilemeHesaplayici.AylikMaliyetKurus(a.FiyatKurus, a.Donem), a.ParaBirimi)</td>
+                            <td>
+                                @if (aktif)
+                                {
+                                    <div>@a.SonrakiYenileme.ToString("dd.MM.yyyy")</div>
+                                    <div class="small @(kalan <= 3 ? "text-danger fw-semibold" : "text-muted")">@Etiketler.KalanGun(kalan)</div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="@a.Durum.Sinif()">@a.Durum.Metin()</span>
+                                @if (a.DenemeBitisi is DateOnly deneme && deneme >= Model.Bugun)
+                                {
+                                    <div class="mt-1"><span class="etiket etiket-deneme">Deneme @deneme.ToString("dd.MM.yyyy") tarihinde bitiyor</span></div>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-hayalet" asp-page="Duzenle" asp-route-id="@a.Id">Düzenle</a>
+                                <a class="btn btn-sm btn-hayalet" asp-page="Sil" asp-route-id="@a.Id">Sil</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
