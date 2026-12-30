@@ -1,10 +1,16 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="kahraman mb-4">
+    <h1 class="mb-3">Aboneliklerini tek yerde topla.</h1>
+    <p class="lead mb-4">Ne kadar ödediğini ve ne zaman yenilendiğini gör.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-acik btn-lg" asp-page="/Kayit">Kayıt ol</a>
+        <a class="btn btn-cizgili-acik btn-lg" asp-page="/Giris">Giriş yap</a>
+    </div>
+</section>
+
+<div class="alert alert-info small">Bu proje geliştirme aşamasında. Şu an hesap açma ve giriş çalışıyor, abonelik ekleme sonraki aşamada geliyor.</div>
