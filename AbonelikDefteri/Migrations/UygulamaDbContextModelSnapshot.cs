@@ -68,6 +68,9 @@ namespace AbonelikDefteri.Migrations
                         .HasMaxLength(3)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateOnly?>("SonHatirlatilanYenileme")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateOnly>("SonrakiYenileme")
                         .HasColumnType("TEXT");
 
@@ -95,6 +98,14 @@ namespace AbonelikDefteri.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("HatirlatmaGunu")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(3);
+
+                    b.Property<bool>("HatirlatmaKapali")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("KayitTarihi")

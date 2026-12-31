@@ -27,6 +27,7 @@ public class Abonelik
     public DateOnly SonrakiYenileme { get; set; }
 
     public DateOnly? DenemeBitisi { get; set; }
+    public DateOnly? SonHatirlatilanYenileme { get; set; }
 
     [StringLength(300)]
     public string? Not { get; set; }

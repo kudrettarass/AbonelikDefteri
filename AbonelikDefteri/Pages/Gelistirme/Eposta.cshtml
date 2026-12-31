@@ -1,0 +1,30 @@
+﻿@page
+@model AbonelikDefteri.Pages.Gelistirme.EpostaModel
+@{
+    ViewData["Title"] = "Geliştirme e-posta kutusu";
+}
+
+<h1 class="fw-bold mb-3">Geliştirme e-posta kutusu</h1>
+<div class="alert alert-warning small">Bu sayfa sadece geliştirme ortamında açılır. Mesajlar gerçekten gönderilmez, uygulama kapanınca silinir.</div>
+
+@if (Model.Kayitlar.Count == 0)
+{
+    <p class="text-muted">Henüz e-posta yok.</p>
+}
+
+@foreach (var k in Model.Kayitlar)
+{
+    <div class="kart p-4 mb-3">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+            <div class="fw-semibold">@k.Konu</div>
+            <div class="text-muted small">@k.Zaman.ToString("dd.MM.yyyy HH:mm:ss")</div>
+        </div>
+        <div class="text-muted small mb-2">Alıcı: @k.Alici</div>
+        <pre class="bg-light rounded p-3 small mb-2">@k.Metin</pre>
+
+        @foreach (var baglanti in k.Baglantilar)
+        {
+            <div><a href="@baglanti">Bağlantıyı aç</a></div>
+        }
+    </div>
+}

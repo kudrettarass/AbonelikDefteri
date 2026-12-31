@@ -9,4 +9,8 @@ public static class Zaman
     {
         return DateOnly.FromDateTime(DateTime.UtcNow + TurkiyeFarki);
     }
+    public static DateTime Simdi()
+    {
+        return DateTime.UtcNow + TurkiyeFarki;
+    }
 }

@@ -1,0 +1,18 @@
+﻿@page
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Ortam
+@{
+    ViewData["Title"] = "E-postanı kontrol et";
+}
+
+<div class="kart kimlik-karti text-center">
+    <h1 class="h3 fw-bold mb-3">E-postanı kontrol et</h1>
+    <p class="text-muted">Bir doğrulama e-postası gönderdik. Bağlantıya tıklayınca hesabın açılır. Bağlantı 24 saat geçerli.</p>
+    <p class="text-muted small">E-posta gelmediyse gereksiz kutusuna da bak.</p>
+
+    @if (Ortam.EnvironmentName == "Development")
+    {
+        <div class="alert alert-warning small text-start">Geliştirme ortamındasın, e-postalar gerçekten gönderilmiyor. <a asp-page="/Gelistirme/Eposta">Geliştirme e-posta kutusunu aç</a>.</div>
+    }
+
+    <a class="btn btn-hayalet" asp-page="/Giris">Giriş sayfasına git</a>
+</div>

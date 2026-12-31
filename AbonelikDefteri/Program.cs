@@ -11,6 +11,7 @@ builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizePage("/Panel");
     options.Conventions.AuthorizeFolder("/Abonelikler");
+    options.Conventions.AuthorizePage("/Ayarlar");
 });
 
 var baglantiDizesi = builder.Configuration.GetConnectionString("Varsayilan") ?? "Data Source=abonelik.db";
@@ -28,6 +29,7 @@ builder.Services
         options.Password.RequireNonAlphanumeric = false;
 
         options.User.RequireUniqueEmail = true;
+        options.SignIn.RequireConfirmedEmail = true;
 
         options.Lockout.AllowedForNewUsers = true;
         options.Lockout.MaxFailedAccessAttempts = 5;
@@ -53,6 +55,23 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddScoped<AboneliklerServisi>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton<GelistirmeEpostaKutusu>();
+builder.Services.AddScoped<BaglantiOlusturucu>();
+builder.Services.AddScoped<DogrulamaEpostasiServisi>();
+builder.Services.AddScoped<HatirlatmaIslemcisi>();
+builder.Services.AddHostedService<HatirlatmaServisi>();
+
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddScoped<IEpostaGondericisi, GelistirmeEpostaGondericisi>();
+}
+else
+{
+    builder.Services.Configure<EpostaAyarlari>(builder.Configuration.GetSection("Eposta"));
+    builder.Services.AddScoped<IEpostaGondericisi, SmtpEpostaGondericisi>();
+}
+
 
 builder.Services.AddRateLimiter(options =>
 {
@@ -77,6 +96,10 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+if (!app.Environment.IsDevelopment() && string.IsNullOrWhiteSpace(app.Configuration["Uygulama:GenelAdres"]))
+{
+    app.Logger.LogWarning("Uygulama:GenelAdres ayarı boş, e-postalardaki bağlantılar istek adresinden üretilecek.");
+}
 
 using (var kapsam = app.Services.CreateScope())
 {

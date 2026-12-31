@@ -11,11 +11,13 @@ namespace AbonelikDefteri.Pages;
 public class GirisModel : PageModel
 {
     private readonly SignInManager<Kullanici> _oturum;
+    private readonly UserManager<Kullanici> _kullanicilar;
     private readonly ILogger<GirisModel> _log;
 
-    public GirisModel(SignInManager<Kullanici> oturum, ILogger<GirisModel> log)
+    public GirisModel(SignInManager<Kullanici> oturum, UserManager<Kullanici> kullanicilar, ILogger<GirisModel> log)
     {
         _oturum = oturum;
+        _kullanicilar = kullanicilar;
         _log = log;
     }
 
@@ -24,6 +26,8 @@ public class GirisModel : PageModel
 
     [BindProperty(SupportsGet = true)]
     public string? DonusAdresi { get; set; }
+
+    public bool DogrulamaGerekli { get; set; }
 
     public class GirisBilgisi
     {
@@ -55,11 +59,19 @@ public class GirisModel : PageModel
             return Page();
         }
 
+        // Doğrulanmamış hesabın varlığı sadece doğru parolayı bilen kişiye söylenir
+        var kayit = await _kullanicilar.FindByEmailAsync(Girdi.Eposta);
+        if (kayit != null && !kayit.EmailConfirmed && await _kullanicilar.CheckPasswordAsync(kayit, Girdi.Parola))
+        {
+            DogrulamaGerekli = true;
+            ModelState.AddModelError(string.Empty, "Giriş yapmadan önce e-posta adresini doğrulaman gerekiyor.");
+            return Page();
+        }
+
         var sonuc = await _oturum.PasswordSignInAsync(Girdi.Eposta, Girdi.Parola, Girdi.BeniHatirla, lockoutOnFailure: true);
 
         if (sonuc.Succeeded)
         {
-            // Dışarıdaki adreslere yönlendirme yapılmaz
             if (!string.IsNullOrEmpty(DonusAdresi) && Url.IsLocalUrl(DonusAdresi))
             {
                 return LocalRedirect(DonusAdresi);

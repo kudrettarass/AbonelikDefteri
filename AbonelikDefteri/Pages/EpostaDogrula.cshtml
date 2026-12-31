@@ -1,0 +1,20 @@
+﻿@page
+@model EpostaDogrulaModel
+@{
+    ViewData["Title"] = "E-posta doğrulama";
+}
+
+<div class="kart kimlik-karti text-center">
+    @if (Model.Basarili)
+    {
+        <h1 class="h3 fw-bold mb-3">E-posta adresin doğrulandı</h1>
+        <p class="text-muted">Artık giriş yapabilirsin.</p>
+        <a class="btn btn-ana" asp-page="/Giris">Giriş yap</a>
+    }
+    else
+    {
+        <h1 class="h3 fw-bold mb-3">Bağlantı geçersiz</h1>
+        <p class="text-muted">Bağlantının süresi dolmuş ya da daha önce kullanılmış olabilir.</p>
+        <a class="btn btn-hayalet" asp-page="/EpostaYenidenGonder">Yeni bağlantı iste</a>
+    }
+</div>

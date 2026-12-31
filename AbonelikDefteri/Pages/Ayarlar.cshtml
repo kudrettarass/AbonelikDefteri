@@ -1,0 +1,35 @@
+﻿@page
+@model AyarlarModel
+@{
+    ViewData["Title"] = "Ayarlar";
+}
+
+<div class="kart kimlik-karti">
+    <h1 class="h3 fw-bold mb-4">Ayarlar</h1>
+
+    @if (TempData["Mesaj"] is string mesaj)
+    {
+        <div class="alert alert-success">@mesaj</div>
+    }
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="form-check form-switch mb-3">
+            <input asp-for="Girdi.HatirlatmaAcik" class="form-check-input" />
+            <label asp-for="Girdi.HatirlatmaAcik" class="form-check-label">Yenileme hatırlatmalarını e-postayla gönder</label>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Girdi.HatirlatmaGunu" class="form-label">Kaç gün önce hatırlatılsın</label>
+            <input asp-for="Girdi.HatirlatmaGunu" class="form-control" type="number" min="1" max="14" />
+            <span asp-validation-for="Girdi.HatirlatmaGunu" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn btn-ana">Kaydet</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

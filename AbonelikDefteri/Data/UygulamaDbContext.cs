@@ -15,6 +15,10 @@ public class UygulamaDbContext : IdentityDbContext<Kullanici>
     {
         base.OnModelCreating(builder);
 
+        builder.Entity<Kullanici>()
+    .Property(k => k.HatirlatmaGunu)
+    .HasDefaultValue(3);
+
         builder.Entity<Abonelik>(e =>
         {
             e.HasIndex(a => new { a.KullaniciId, a.SonrakiYenileme });
