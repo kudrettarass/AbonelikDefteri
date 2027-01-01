@@ -15,13 +15,15 @@ Hâlâ geliştirme aşamasında.
 - E-posta doğrulaması. Doğrulanmamış hesapla giriş yapılamıyor, kayıtlı bir adresle tekrar kayıt olununca bile aynı cevap veriliyor, doğrulanmamış hesap yeni kayıtla değiştiriliyor
 - Yenilemeden birkaç gün önce e-posta hatırlatması (arka plan servisi). Her yenileme için bir kez gönderiliyor, kullanıcı Ayarlar'dan kapatabiliyor
 - Geliştirmede e-postalar uygulamanın içindeki bir gelen kutusunda görünüyor, canlıda SMTP kullanılıyor
+- - Abonelik ekleme, düzenleme ve silme. Fiyat kuruş olarak saklanıyor. Yenileme tarihi, ayın 31'i ve artık yıl gibi durumlar hesaba katılarak başlangıç tarihinden hesaplanıyor
+- Panelde aylık ve yıllık toplam, önümüzdeki 30 günün yenilemeleri ve kategoriye göre halka grafik. Para birimleri kur çevirmeden ayrı gösteriliyor
+- Verileri CSV ve JSON olarak indirme. CSV'de Excel'in formül sanabileceği hücreler etkisizleştiriliyor
+- Takvim aboneliği: Google, Apple ya da Outlook takvimine eklenebilen gizli bir bağlantı. Veritabanında bağlantının kendisi değil yalnızca özeti tutuluyor
+- Hesabı ve bütün verileri parolayla onaylayarak silme
 
 ## Sırada
 
-- Abonelik ekleme, düzenleme, silme ve yenileme tarihi hesabı
-- Özet ekranı ve grafik
-- Yenileme öncesi e-posta hatırlatması
-- Veriyi dışa aktarma ve hesabı silme
+- Ekran görüntüleri
 - Canlı demo
 
 ## Çalıştırma
@@ -31,9 +33,10 @@ Hâlâ geliştirme aşamasında.
 
 ## Bilinen eksikler
 
-- Kayıt sırasında e-posta doğrulaması yok, bu yüzden bir e-postanın kayıtlı olup olmadığı tamamen gizlenmiş değil. E-posta aşamasında ekleyeceğim
 - SQLite'ın yerel kütüphanesinde bilinen bir güvenlik uyarısı var (GHSA-2m69-gcr7-jv3q). Uygulama kullanıcıdan SQL almadığı için bastırdım, düzeltilmiş paket çıkınca güncelleyeceğim
 - Kayıt cevabı hangi adreslerin kayıtlı olduğunu gizliyor ama yanıt süresi farklı olabilir, zamanlama farkıyla anlaşılması tamamen engellenmedi
 - Hatırlatma servisi tek bir sunucuda çalışacak şekilde yazıldı. Birden fazla kopya çalışırsa aynı e-posta iki kez gidebilir
 - E-posta göndermek için System.Net.Mail kullanıyorum, Microsoft yeni projeler için MailKit öneriyor. İleride değiştirilebilir
+- - Takvim bağlantısını bilen herkes abonelik adlarını ve fiyatlarını görebilir. Bağlantı kapatılıp yenisi oluşturulabiliyor
+- Takvim aboneliği şu an sadece önümüzdeki 12 ayı kapsıyor
 - Canlıda e-posta bağlantıları için `Uygulama:GenelAdres`, gönderim için `Eposta` ayarları gerekiyor
