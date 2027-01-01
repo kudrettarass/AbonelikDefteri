@@ -1,0 +1,69 @@
+﻿@page
+@model VerilerModel
+@{
+    ViewData["Title"] = "Verilerim";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="fw-bold mb-4">Verilerim</h1>
+
+        @if (Model.Mesaj != null)
+        {
+            <div class="alert alert-success">@Model.Mesaj</div>
+        }
+
+        <section class="kart p-4 mb-4">
+            <h2 class="h5 fw-bold">Verilerini indir</h2>
+            <p class="text-muted">Bütün aboneliklerini dosya olarak indir. CSV dosyası Excel'de açılır.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <form method="post" asp-page-handler="Csv">
+                    <button type="submit" class="btn btn-ana">CSV indir</button>
+                </form>
+                <form method="post" asp-page-handler="Json">
+                    <button type="submit" class="btn btn-hayalet">JSON indir</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="kart p-4 mb-4">
+            <h2 class="h5 fw-bold">Takvim bağlantısı</h2>
+            <p class="text-muted">Yenileme tarihlerini Google Takvim, Apple Takvim ya da Outlook'a abone olarak ekleyebilirsin. Önümüzdeki 12 ayın yenilemeleri tam gün olaylar olarak görünür.</p>
+
+            @if (Model.YeniBaglanti != null)
+            {
+                <div class="alert alert-warning">
+                    <div class="fw-semibold mb-2">Bağlantını şimdi kopyala</div>
+                    <input class="form-control mb-2" readonly value="@Model.YeniBaglanti" aria-label="Takvim bağlantısı" />
+                    <div class="small">Bağlantının kendisini saklamıyoruz, bu sayfadan çıkınca tekrar gösteremeyiz. Kaybedersen yenisini oluşturursun. Bağlantıya sahip olan herkes abonelik adlarını ve fiyatlarını görebilir, kimseyle paylaşma.</div>
+                </div>
+            }
+
+            @if (Model.TakvimVar)
+            {
+                <p class="small text-muted">Aktif bir takvim bağlantın var. Yeni bir bağlantı oluşturursan eskisi çalışmaz.</p>
+            }
+
+            <div class="d-flex flex-wrap gap-2">
+                <form method="post" asp-page-handler="TakvimOlustur">
+                    <button type="submit" class="btn btn-ana">@(Model.TakvimVar ? "Yeni bağlantı oluştur" : "Bağlantı oluştur")</button>
+                </form>
+
+                @if (Model.TakvimVar)
+                {
+                    <form method="post" asp-page-handler="TakvimKapat">
+                        <button type="submit" class="btn btn-hayalet">Bağlantıyı kapat</button>
+                    </form>
+                }
+            </div>
+
+            <p class="small text-muted mt-3 mb-0">Uygulama şu an kendi bilgisayarında çalışıyorsa takvim uygulamaları bağlantıya ulaşamaz. Denemek için bağlantıyı tarayıcıda aç, bir takvim dosyası inmeli. Canlıya alınca takvim uygulamalarında çalışır.</p>
+        </section>
+
+        <section class="kart p-4">
+            <h2 class="h5 fw-bold">Hesabı sil</h2>
+            <p class="text-muted">Hesabını ve bütün aboneliklerini kalıcı olarak silersin. Bu işlem geri alınamaz.</p>
+            <a class="btn btn-outline-danger" asp-page="/HesapSil">Hesabı sil</a>
+        </section>
+    </div>
+</div>

@@ -12,6 +12,8 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizePage("/Panel");
     options.Conventions.AuthorizeFolder("/Abonelikler");
     options.Conventions.AuthorizePage("/Ayarlar");
+    options.Conventions.AuthorizePage("/Veriler");
+    options.Conventions.AuthorizePage("/HesapSil");
 });
 
 var baglantiDizesi = builder.Configuration.GetConnectionString("Varsayilan") ?? "Data Source=abonelik.db";
@@ -86,7 +88,15 @@ builder.Services.AddRateLimiter(options =>
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0
             }));
-
+    options.AddPolicy("takvim", httpContext =>
+    RateLimitPartition.GetFixedWindowLimiter(
+        httpContext.Connection.RemoteIpAddress?.ToString() ?? "bilinmiyor",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 60,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0
+        }));
     options.OnRejected = async (context, iptal) =>
     {
         context.HttpContext.Response.ContentType = "text/plain; charset=utf-8";

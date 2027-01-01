@@ -1,0 +1,29 @@
+﻿@page
+@model HesapSilModel
+@{
+    ViewData["Title"] = "Hesabı sil";
+}
+
+<div class="kart kimlik-karti">
+    <h1 class="h3 fw-bold mb-3">Hesabı sil</h1>
+    <div class="alert alert-danger small">Hesabın, e-posta adresin ve bütün aboneliklerin kalıcı olarak silinir. Bu işlem geri alınamaz. İstersen önce <a asp-page="/Veriler">verilerini indirebilirsin</a>.</div>
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-4">
+            <label asp-for="Parola" class="form-label">Onaylamak için parolan</label>
+            <input asp-for="Parola" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Parola" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Hesabı kalıcı olarak sil</button>
+            <a class="btn btn-hayalet" asp-page="/Veriler">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

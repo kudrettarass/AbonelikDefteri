@@ -137,6 +137,10 @@ namespace AbonelikDefteri.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("TakvimAnahtariOzeti")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("INTEGER");
 
@@ -152,6 +156,9 @@ namespace AbonelikDefteri.Migrations
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex");
+
+                    b.HasIndex("TakvimAnahtariOzeti")
+                        .IsUnique();
 
                     b.ToTable("AspNetUsers", (string)null);
                 });

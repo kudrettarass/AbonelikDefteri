@@ -8,4 +8,5 @@ public class Kullanici : IdentityUser
     public bool HatirlatmaKapali { get; set; }
 
     public int HatirlatmaGunu { get; set; } = 3;
+    public string? TakvimAnahtariOzeti { get; set; }
 }

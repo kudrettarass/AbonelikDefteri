@@ -15,9 +15,12 @@ public class UygulamaDbContext : IdentityDbContext<Kullanici>
     {
         base.OnModelCreating(builder);
 
-        builder.Entity<Kullanici>()
-    .Property(k => k.HatirlatmaGunu)
-    .HasDefaultValue(3);
+        builder.Entity<Kullanici>().Property(k => k.HatirlatmaGunu) .HasDefaultValue(3);
+        builder.Entity<Kullanici>(e =>
+        {
+            e.Property(k => k.TakvimAnahtariOzeti).HasMaxLength(64);
+            e.HasIndex(k => k.TakvimAnahtariOzeti).IsUnique();
+        });
 
         builder.Entity<Abonelik>(e =>
         {

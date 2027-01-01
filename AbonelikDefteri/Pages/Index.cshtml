@@ -3,7 +3,10 @@
 @{
     ViewData["Title"] = "Ana Sayfa";
 }
-
+@if (TempData["Mesaj"] is string mesaj)
+{
+    <div class="alert alert-success">@mesaj</div>
+}
 <section class="kahraman mb-4">
     <h1 class="mb-3">Aboneliklerini tek yerde topla.</h1>
     <p class="lead mb-4">Ne kadar ödediğini ve ne zaman yenilendiğini gör.</p>
