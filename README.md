@@ -12,6 +12,9 @@ Hâlâ geliştirme aşamasında.
 - Giriş ve kayıt sayfalarında istek sınırı var
 - Dışarıdan hiçbir kaynak yüklenmiyor (Bootstrap yerel, sistem yazı tipi)
 - Bir kullanıcı başkasının aboneliğini göremiyor, silemiyor. Bunu testlerle kontrol ediyorum
+- E-posta doğrulaması. Doğrulanmamış hesapla giriş yapılamıyor, kayıtlı bir adresle tekrar kayıt olununca bile aynı cevap veriliyor, doğrulanmamış hesap yeni kayıtla değiştiriliyor
+- Yenilemeden birkaç gün önce e-posta hatırlatması (arka plan servisi). Her yenileme için bir kez gönderiliyor, kullanıcı Ayarlar'dan kapatabiliyor
+- Geliştirmede e-postalar uygulamanın içindeki bir gelen kutusunda görünüyor, canlıda SMTP kullanılıyor
 
 ## Sırada
 
@@ -30,3 +33,7 @@ Hâlâ geliştirme aşamasında.
 
 - Kayıt sırasında e-posta doğrulaması yok, bu yüzden bir e-postanın kayıtlı olup olmadığı tamamen gizlenmiş değil. E-posta aşamasında ekleyeceğim
 - SQLite'ın yerel kütüphanesinde bilinen bir güvenlik uyarısı var (GHSA-2m69-gcr7-jv3q). Uygulama kullanıcıdan SQL almadığı için bastırdım, düzeltilmiş paket çıkınca güncelleyeceğim
+- Kayıt cevabı hangi adreslerin kayıtlı olduğunu gizliyor ama yanıt süresi farklı olabilir, zamanlama farkıyla anlaşılması tamamen engellenmedi
+- Hatırlatma servisi tek bir sunucuda çalışacak şekilde yazıldı. Birden fazla kopya çalışırsa aynı e-posta iki kez gidebilir
+- E-posta göndermek için System.Net.Mail kullanıyorum, Microsoft yeni projeler için MailKit öneriyor. İleride değiştirilebilir
+- Canlıda e-posta bağlantıları için `Uygulama:GenelAdres`, gönderim için `Eposta` ayarları gerekiyor
