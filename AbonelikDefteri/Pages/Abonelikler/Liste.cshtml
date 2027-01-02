@@ -2,12 +2,13 @@
 @model ListeModel
 @{
     ViewData["Title"] = "Aboneliklerim";
+    var filtreVar = Model.SecilenKategori != null || !string.IsNullOrWhiteSpace(Model.Ara) || Model.Sirala == "ad";
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <h1 class="fw-bold mb-1">Aboneliklerim</h1>
-        <p class="text-muted mb-0">@Model.Kayitlar.Count kayıt</p>
+        <h1 class="mb-1">Aboneliklerim</h1>
+        <p class="text-muted mb-0">@Model.ToplamKayit abonelik</p>
     </div>
     <a class="btn btn-ana" asp-page="Ekle">Abonelik ekle</a>
 </div>
@@ -17,77 +18,115 @@
     <div class="alert alert-success">@mesaj</div>
 }
 
-@if (Model.Kayitlar.Count == 0)
+@if (Model.ToplamKayit == 0)
 {
     <div class="kart bos-durum">
-        <div class="bos-ikon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="17" rx="3" />
-                <path d="M8 2v4M16 2v4M3 10h18" />
-            </svg>
-        </div>
-        <h2 class="h5 fw-bold">Henüz abonelik eklemedin</h2>
+        <h2 class="h5">Henüz abonelik eklemedin</h2>
         <p class="text-muted">İlk aboneliğini ekleyerek başla.</p>
         <a class="btn btn-ana" asp-page="Ekle">Abonelik ekle</a>
     </div>
 }
 else
 {
-    <div class="kart tablo-kart">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Abonelik</th>
-                        <th>Fiyat</th>
-                        <th>Aylık karşılığı</th>
-                        <th>Sonraki yenileme</th>
-                        <th>Durum</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var a in Model.Kayitlar)
-                    {
-                        var aktif = a.Durum == AbonelikDurumu.Aktif;
-                        var kalan = a.SonrakiYenileme.DayNumber - Model.Bugun.DayNumber;
-
-                        <tr>
-                            <td>
-                                <div class="fw-semibold">@a.Ad</div>
-                                <div class="small text-muted">@a.Kategori.Metin()</div>
-                            </td>
-                            <td class="fiyat">
-                                @ParaYardimcisi.Metin(a.FiyatKurus, a.ParaBirimi)
-                                <div class="small text-muted fw-normal">@a.Donem.Metin()</div>
-                            </td>
-                            <td class="fiyat">@ParaYardimcisi.Metin(YenilemeHesaplayici.AylikMaliyetKurus(a.FiyatKurus, a.Donem), a.ParaBirimi)</td>
-                            <td>
-                                @if (aktif)
-                                {
-                                    <div>@a.SonrakiYenileme.ToString("dd.MM.yyyy")</div>
-                                    <div class="small @(kalan <= 3 ? "text-danger fw-semibold" : "text-muted")">@Etiketler.KalanGun(kalan)</div>
-                                }
-                                else
-                                {
-                                    <span class="text-muted">-</span>
-                                }
-                            </td>
-                            <td>
-                                <span class="@a.Durum.Sinif()">@a.Durum.Metin()</span>
-                                @if (a.DenemeBitisi is DateOnly deneme && deneme >= Model.Bugun)
-                                {
-                                    <div class="mt-1"><span class="etiket etiket-deneme">Deneme @deneme.ToString("dd.MM.yyyy") tarihinde bitiyor</span></div>
-                                }
-                            </td>
-                            <td class="text-end text-nowrap">
-                                <a class="btn btn-sm btn-hayalet" asp-page="Duzenle" asp-route-id="@a.Id">Düzenle</a>
-                                <a class="btn btn-sm btn-hayalet" asp-page="Sil" asp-route-id="@a.Id">Sil</a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+    <form method="get" class="mb-3">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-6">
+                <div class="arama">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+                    <input name="Ara" value="@Model.Ara" class="form-control" placeholder="Abonelik ara" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="Sirala" class="form-select" aria-label="Sıralama">
+                    <option value="" selected="@(Model.Sirala != "ad")">Yenileme tarihine göre</option>
+                    <option value="ad" selected="@(Model.Sirala == "ad")">Ada göre</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                @if (Model.SecilenKategori != null)
+                {
+                    <input type="hidden" name="Kategori" value="@Model.SecilenKategori" />
+                }
+                <button type="submit" class="btn btn-ana">Uygula</button>
+                @if (filtreVar)
+                {
+                    <a class="btn btn-hayalet" asp-page="Liste">Temizle</a>
+                }
+            </div>
         </div>
+    </form>
+
+    <div class="filtre-cubugu mb-3">
+        <a class="filtre @(Model.SecilenKategori == null ? "aktif" : "")" asp-page="Liste" asp-route-ara="@Model.Ara" asp-route-sirala="@Model.Sirala">Tümü</a>
+        @foreach (var k in Model.KullanilanKategoriler)
+        {
+            <a class="filtre @(Model.SecilenKategori == k ? "aktif" : "")" asp-page="Liste" asp-route-kategori="@k" asp-route-ara="@Model.Ara" asp-route-sirala="@Model.Sirala">
+                <span class="simge kucuk @KategoriSimgeleri.Sinif(k)" aria-hidden="true">@Html.Raw(KategoriSimgeleri.Svg(k))</span>
+                @k.Metin()
+            </a>
+        }
     </div>
+
+    @if (Model.Kayitlar.Count == 0)
+    {
+        <div class="kart bos-durum">
+            <h2 class="h5">Eşleşen abonelik yok</h2>
+            <p class="text-muted mb-3">Aramayı ya da kategoriyi değiştirmeyi dene.</p>
+            <a class="btn btn-hayalet" asp-page="Liste">Filtreleri temizle</a>
+        </div>
+    }
+    else
+    {
+        <div class="kart liste-kutu">
+            <div class="abonelik-satir abonelik-baslik d-none d-md-grid">
+                <div>Abonelik</div>
+                <div>Fiyat</div>
+                <div>Sonraki yenileme</div>
+                <div>Durum</div>
+                <div></div>
+            </div>
+
+            @foreach (var a in Model.Kayitlar)
+            {
+                var aktif = a.Durum == AbonelikDurumu.Aktif;
+                var kalan = a.SonrakiYenileme.DayNumber - Model.Bugun.DayNumber;
+
+                <div class="abonelik-satir">
+                    <div class="hucre-ad">
+                        <partial name="_ServisSimgesi" model='new ServisSimgesiModeli(a.Ad, a.Kategori)' />
+                        <div class="min-w-0">
+                            <div class="fw-semibold text-truncate">@a.Ad</div>
+                            <div class="small text-muted">@a.Kategori.Metin()</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="fiyat">@ParaYardimcisi.Metin(a.FiyatKurus, a.ParaBirimi)</div>
+                        <div class="small text-muted">@(a.Donem == YenilemeDonemi.Aylik ? "Aylık" : a.Donem.Metin() + ", ayda " + ParaYardimcisi.Metin(YenilemeHesaplayici.AylikMaliyetKurus(a.FiyatKurus, a.Donem), a.ParaBirimi))</div>
+                    </div>
+                    <div>
+                        @if (aktif)
+                        {
+                            <div>@a.SonrakiYenileme.ToString("dd.MM.yyyy")</div>
+                            <div class="small @(kalan <= 3 ? "text-danger fw-semibold" : "text-muted")">@Etiketler.KalanGun(kalan)</div>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </div>
+                    <div>
+                        <span class="@a.Durum.Sinif()">@a.Durum.Metin()</span>
+                        @if (a.DenemeBitisi is DateOnly deneme && deneme >= Model.Bugun)
+                        {
+                            <div class="mt-1"><span class="etiket etiket-deneme">Deneme @deneme.ToString("dd.MM.yyyy") tarihinde bitiyor</span></div>
+                        }
+                    </div>
+                    <div class="hucre-islem">
+                        <a class="btn btn-sm btn-hayalet" asp-page="Duzenle" asp-route-id="@a.Id">Düzenle</a>
+                        <a class="btn btn-sm btn-hayalet" asp-page="Sil" asp-route-id="@a.Id">Sil</a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 }

@@ -15,7 +15,6 @@ public class Abonelik
 
     public AbonelikKategorisi Kategori { get; set; } = AbonelikKategorisi.Diger;
 
-    // Kuruş olarak tutulur: 229,99 TL için 22999
     public long FiyatKurus { get; set; }
 
     [StringLength(3, MinimumLength = 3)]

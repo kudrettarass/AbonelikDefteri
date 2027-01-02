@@ -6,7 +6,18 @@
 
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <h1 class="fw-bold mb-4">Abonelik ekle</h1>
+        <h1 class="mb-1">Abonelik ekle</h1>
+        <p class="text-muted mb-4">Sık kullanılanlardan birini seç ya da adını kendin yaz.</p>
+
+        <div class="hizli-secim mb-4">
+            @foreach (var s in PopulerServisler.Liste.Where(x => x.Hizli))
+            {
+                <button type="button" class="hizli-dugme" data-servis="@s.Ad" data-kategori="@s.Kategori">
+                    <partial name="_ServisSimgesi" model='new ServisSimgesiModeli(s.Ad, s.Kategori, "kucuk")' />
+                    @s.Ad
+                </button>
+            }
+        </div>
 
         <form method="post" class="kart p-4">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
@@ -23,4 +34,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/abonelik-formu.js" asp-append-version="true"></script>
 }

@@ -1,4 +1,5 @@
-﻿using AbonelikDefteri.Services;
+﻿using System.Text;
+using AbonelikDefteri.Services;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AbonelikDefteri.Models;
@@ -12,8 +13,9 @@ public static class Etiketler
         AbonelikKategorisi.Yazilim => "Yazılım",
         AbonelikKategorisi.Haber => "Haber",
         AbonelikKategorisi.Egitim => "Eğitim",
-        AbonelikKategorisi.Saglik => "Sağlık",
+        AbonelikKategorisi.Saglik => "Sağlık ve spor",
         AbonelikKategorisi.Alisveris => "Alışveriş",
+        AbonelikKategorisi.Fatura => "Fatura ve internet",
         _ => "Diğer"
     };
 
@@ -41,6 +43,24 @@ public static class Etiketler
         _ => "etiket etiket-iptal"
     };
 
+    public static string Harf(string ad)
+    {
+        var ilk = ad.Trim().EnumerateRunes().FirstOrDefault();
+
+        return Rune.IsLetterOrDigit(ilk) ? Rune.ToUpperInvariant(ilk).ToString() : "•";
+    }
+
+    public static int RenkIndeksi(string ad)
+    {
+        var toplam = 0;
+
+        foreach (var karakter in ad.Trim().ToLowerInvariant())
+        {
+            toplam = (toplam * 31 + karakter) % 8191;
+        }
+
+        return toplam % 8;
+    }
     public static string KalanGun(int kalan) => kalan switch
     {
         <= 0 => "Bugün",

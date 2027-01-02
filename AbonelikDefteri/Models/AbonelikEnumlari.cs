@@ -9,6 +9,7 @@ public enum AbonelikKategorisi
     Egitim,
     Saglik,
     Alisveris,
+    Fatura,
     Diger
 }
 

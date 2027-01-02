@@ -3,17 +3,113 @@
 @{
     ViewData["Title"] = "Ana Sayfa";
 }
+
 @if (TempData["Mesaj"] is string mesaj)
 {
-    <div class="alert alert-success">@mesaj</div>
+    <div class="alert alert-success mt-3">@mesaj</div>
 }
-<section class="kahraman mb-4">
-    <h1 class="mb-3">Aboneliklerini tek yerde topla.</h1>
-    <p class="lead mb-4">Ne kadar ödediğini ve ne zaman yenilendiğini gör.</p>
-    <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-acik btn-lg" asp-page="/Kayit">Kayıt ol</a>
-        <a class="btn btn-cizgili-acik btn-lg" asp-page="/Giris">Giriş yap</a>
+
+<section class="giris">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <h1 class="giris-baslik">Aboneliklerin tek yerde.</h1>
+            <p class="giris-metin">Dizi, müzik, internet, bulut depolama. Hangisi ne zaman yenileniyor, ayda ne kadar ödüyorsun, bir bakışta gör. Yenilemeden önce e-postayla haber al.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-ana btn-lg" asp-page="/Kayit">Ücretsiz kayıt ol</a>
+                <a class="btn btn-hayalet btn-lg" asp-page="/Giris">Giriş yap</a>
+            </div>
+            <p class="small text-muted mt-3 mb-0">Banka bilgisi istemez. Aboneliklerini sen yazarsın.</p>
+        </div>
+        <div class="col-lg-6">
+            <div class="kart onizleme">
+                <div class="text-muted small">Önümüzdeki 30 gün</div>
+                <div class="onizleme-toplam mb-3">1.419,87 ₺</div>
+
+                <ul class="list-unstyled mb-0">
+                    <li class="yenileme-satir">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="simge simge-eglence">@Html.Raw(KategoriSimgeleri.Svg(AbonelikKategorisi.Eglence))</span>
+                            <div>
+                                <div class="fw-semibold">Dizi platformu</div>
+                                <div class="small text-danger fw-semibold">15 Ocak, 3 gün sonra</div>
+                            </div>
+                        </div>
+                        <div class="fiyat">229,99 ₺</div>
+                    </li>
+                    <li class="yenileme-satir">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="simge simge-muzik">@Html.Raw(KategoriSimgeleri.Svg(AbonelikKategorisi.Muzik))</span>
+                            <div>
+                                <div class="fw-semibold">Müzik uygulaması</div>
+                                <div class="small text-muted">21 Ocak</div>
+                            </div>
+                        </div>
+                        <div class="fiyat">59,99 ₺</div>
+                    </li>
+                    <li class="yenileme-satir">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="simge simge-fatura">@Html.Raw(KategoriSimgeleri.Svg(AbonelikKategorisi.Fatura))</span>
+                            <div>
+                                <div class="fw-semibold">Ev interneti</div>
+                                <div class="small text-muted">28 Ocak</div>
+                            </div>
+                        </div>
+                        <div class="fiyat">349,90 ₺</div>
+                    </li>
+                    <li class="yenileme-satir">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="simge simge-yazilim">@Html.Raw(KategoriSimgeleri.Svg(AbonelikKategorisi.Yazilim))</span>
+                            <div>
+                                <div class="fw-semibold">Bulut depolama</div>
+                                <div class="small text-muted">2 Şubat</div>
+                            </div>
+                        </div>
+                        <div class="fiyat">29,99 ₺</div>
+                    </li>
+                    <li class="yenileme-satir">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="simge simge-saglik">@Html.Raw(KategoriSimgeleri.Svg(AbonelikKategorisi.Saglik))</span>
+                            <div>
+                                <div class="fw-semibold">Spor salonu</div>
+                                <div class="small text-muted">5 Şubat</div>
+                            </div>
+                        </div>
+                        <div class="fiyat">750,00 ₺</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </div>
 </section>
 
-<div class="alert alert-info small">Bu proje geliştirme aşamasında. Şu an hesap açma, giriş, abonelik takibi ve özet ekranı çalışıyor. Hatırlatma e-postası sonraki aşamada geliyor.</div>
+<section class="mt-5">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="kart ozellik">
+                <span class="simge simge-egitim">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
+                </span>
+                <h2 class="h5">Yenilemeden haberin olsun</h2>
+                <p class="text-muted mb-0">Ödeme gününden birkaç gün önce e-posta gelir. Kaç gün önce olacağını sen seçersin.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="kart ozellik">
+                <span class="simge simge-yazilim">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4v8h8" /></svg>
+                </span>
+                <h2 class="h5">Ne kadar ödediğini gör</h2>
+                <p class="text-muted mb-0">Aylık ve yıllık toplam, önümüzdeki 30 günün ödemeleri, kategoriye göre dağılım.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="kart ozellik">
+                <span class="simge simge-saglik">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg>
+                </span>
+                <h2 class="h5">Verilerin sende kalsın</h2>
+                <p class="text-muted mb-0">Aboneliklerini CSV ve JSON olarak indir, takvimine ekle, istediğinde hesabını sil.</p>
+            </div>
+        </div>
+    </div>
+</section>

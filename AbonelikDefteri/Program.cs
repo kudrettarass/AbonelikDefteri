@@ -57,6 +57,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddScoped<AboneliklerServisi>();
+builder.Services.AddSingleton<ServisGorselleri>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<GelistirmeEpostaKutusu>();
 builder.Services.AddScoped<BaglantiOlusturucu>();

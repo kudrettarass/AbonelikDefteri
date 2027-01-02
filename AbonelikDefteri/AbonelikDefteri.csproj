@@ -26,4 +26,9 @@
 		<NuGetAuditSuppress Include="https://github.com/advisories/GHSA-2m69-gcr7-jv3q"></NuGetAuditSuppress>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="wwwroot\img\" />
+	  <Folder Include="wwwroot\servisler\" />
+	</ItemGroup>
+
 </Project>

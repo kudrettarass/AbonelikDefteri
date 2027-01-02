@@ -1,0 +1,17 @@
+﻿@model ServisSimgesiModeli
+@inject ServisGorselleri Gorseller
+@{
+    var logo = Gorseller.Yol(Model.Ad);
+    var boyut = string.IsNullOrEmpty(Model.Boyut) ? "" : " " + Model.Boyut;
+    var sinif = logo != null
+        ? "simge simge-logo" + boyut
+        : "simge " + KategoriSimgeleri.Sinif(Model.Kategori) + boyut;
+}
+@if (logo != null)
+{
+    <span class="@sinif"><img src="@logo" alt="" loading="lazy" /></span>
+}
+else
+{
+    <span class="@sinif" aria-hidden="true">@Html.Raw(KategoriSimgeleri.Svg(Model.Kategori))</span>
+}

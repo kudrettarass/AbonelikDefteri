@@ -81,9 +81,12 @@ else
                         @foreach (var y in Model.Yaklasanlar)
                         {
                             <li class="yenileme-satir">
-                                <div>
-                                    <div class="fw-semibold">@y.Abonelik.Ad</div>
-                                    <div class="small @(y.KalanGun <= 3 ? "text-danger fw-semibold" : "text-muted")">@y.Tarih.ToString("dd.MM.yyyy"), @Etiketler.KalanGun(y.KalanGun)</div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <partial name="_ServisSimgesi" model='new ServisSimgesiModeli(y.Abonelik.Ad, y.Abonelik.Kategori)' />
+                                    <div>
+                                        <div class="fw-semibold">@y.Abonelik.Ad</div>
+                                        <div class="small @(y.KalanGun <= 3 ? "text-danger fw-semibold" : "text-muted")">@y.Tarih.ToString("dd.MM.yyyy"), @Etiketler.KalanGun(y.KalanGun)</div>
+                                    </div>
                                 </div>
                                 <div class="fiyat">@ParaYardimcisi.Metin(y.Abonelik.FiyatKurus, y.Abonelik.ParaBirimi)</div>
                             </li>
