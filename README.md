@@ -20,6 +20,8 @@ Hâlâ geliştirme aşamasında.
 - Verileri CSV ve JSON olarak indirme. CSV'de Excel'in formül sanabileceği hücreler etkisizleştiriliyor
 - Takvim aboneliği: Google, Apple ya da Outlook takvimine eklenebilen gizli bir bağlantı. Veritabanında bağlantının kendisi değil yalnızca özeti tutuluyor
 - Hesabı ve bütün verileri parolayla onaylayarak silme
+- Ekleme sayfasında sık kullanılan servislerden hızlı seçim. Ad yazılınca ya da listeden seçilince kategori otomatik ayarlanıyor. Her kategorinin kendi ikonu var, istenirse `wwwroot/img/servisler` klasörüne konan logo dosyaları kullanılıyor
+- Abonelik listesinde arama, kategori filtresi ve sıralama
 
 ## Sırada
 
